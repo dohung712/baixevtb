@@ -33,12 +33,57 @@ summary{cursor:pointer;font-weight:600;font-size:13px;padding:4px 0}
 .stage{flex:1;min-width:0}
 svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 3px #0002;touch-action:none;user-select:none;background:#000}
 [data-k]{cursor:move}
-@media (max-width:900px){.wrap{flex-direction:column}.panel{width:100%;position:static;max-height:none}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:16px}
+.top button{background:#fef3c7}
+.step{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.sh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:#facc15;display:grid;place-items:center;font-weight:900}
+.step p{font-size:13px;color:#4b5563;line-height:1.5;margin:6px 0}
+.big{width:100%;padding:12px;font-size:15px;font-weight:800;background:#facc15;margin-top:4px}
+.big.dark{background:#111827;color:#fff}
+.adv{margin-top:4px}
+#help{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#help .hb{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:18px 20px;max-height:90vh;overflow:auto}
+#help h3{margin:0 0 8px;font-size:20px}
+#help li{margin:8px 0;line-height:1.5;font-size:15px}
+#help .note{font-size:13px;color:#6b7280}
+@media (max-width:900px){.wrap{flex-direction:column;align-items:stretch;padding:10px}.panel{width:100%;position:static;max-height:none}}
 </style></head>
 <body>
+<div id="help"><div class="hb">
+  <h3>Hướng dẫn 3 bước</h3>
+  <ol>
+    <li><b>Úp ảnh:</b> bấm <b>📷 Chọn ảnh từ máy</b>, chọn ảnh chụp mặt tiền siêu thị (chụp ngang, thấy rõ vỉa hè). Sửa tên siêu thị ở ô bên dưới.</li>
+    <li><b>Kéo khu:</b> chạm vào khu màu (Khu 1 xanh lá, Khu 2 cam, Khu 3 xanh dương) rồi kéo tới đúng vỉa hè. Kéo các <b>chấm vuông ở góc</b> cho khớp vạch sơn vàng. Kéo khung chữ, nhãn ra chỗ trống, đặt <b>chấm đỏ</b> của nhãn vào đúng khu.</li>
+    <li><b>Xuất ảnh:</b> bấm <b>⬇ Tải ảnh về máy</b>. Ảnh lưu vào máy để gửi báo cáo (Zalo, email). Điện thoại: nếu không thấy file, nhấn giữ ảnh hiện ra → <b>Lưu ảnh</b>.</li>
+  </ol>
+  <p class="note">Bố cục tự lưu trên máy, lần sau mở lại vẫn còn. Muốn đổi chữ, thêm khu, chỉnh 3D: mở <b>⚙️ Tùy chỉnh thêm</b>.</p>
+  <button class="big dark" id="helpClose">Đã hiểu, bắt đầu</button>
+</div></div>
 <div id="out"><img id="outImg" alt="Ảnh đã xuất"><p>Điện thoại: nhấn giữ ảnh → Lưu ảnh. Máy tính: chuột phải → Lưu hình ảnh.</p><button id="outClose">Đóng</button></div>
 <div class="wrap">
 <div class="panel">
+  <div class="top"><b>🅿️ Sơ đồ bãi xe</b><button id="helpBtn">❓ Hướng dẫn</button></div>
+
+  <div class="step"><div class="sh"><span class="n">1</span>Úp ảnh siêu thị</div>
+    <p>Chụp ngang, thấy rõ vỉa hè trước cửa hàng.</p>
+    <button class="big" id="pickPhoto">📷 Chọn ảnh từ máy</button>
+    <label>Tên siêu thị (in trên ảnh)</label><input type="text" data-f="header.sub">
+  </div>
+
+  <div class="step"><div class="sh"><span class="n">2</span>Kéo các khu cho đúng vỉa hè</div>
+    <p>• Chạm vào khu màu → kéo để di chuyển.<br>
+       • Kéo <b>chấm vuông ở góc</b> cho khớp vạch sơn.<br>
+       • Kéo khung chữ, nhãn ra chỗ trống; đặt <b>chấm đỏ</b> của nhãn vào đúng khu.</p>
+    <div id="selbox"></div>
+  </div>
+
+  <div class="step"><div class="sh"><span class="n">3</span>Xuất ảnh gửi báo cáo</div>
+    <button class="big dark" id="png">⬇ Tải ảnh về máy</button>
+    <p>Ảnh tự lưu vào máy. Điện thoại: nếu không thấy, nhấn giữ ảnh hiện ra → <b>Lưu ảnh</b>.</p>
+  </div>
+
+  <details class="adv"><summary>⚙️ Tùy chỉnh thêm (không bắt buộc)</summary>
   <h2>Thêm</h2>
   <div class="btns">
     <button class="b1" data-addz="z1">+ Vùng Khu 1</button>
@@ -48,12 +93,10 @@ svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 3px
     <button class="bn" data-addz="no">+ Vùng cấm đậu</button>
     <button class="by" id="addLabel">+ Nhãn chú thích</button>
   </div>
-  <div id="selbox"></div>
   <div class="tip">
-    • Bấm chọn rồi kéo để di chuyển vùng, nhãn, khung chữ.<br>
-    • Vùng đang chọn có chấm ở các góc: kéo chấm để chỉnh hình. Chấm tròn là điểm cong (bo theo vỉa hè).<br>
-    • Nhãn đang chọn có chấm đỏ ở đầu đường chỉ: kéo tới đúng vị trí trên ảnh.<br>
-    • Phím mũi tên dịch từng chút, Delete xoá. Tự lưu trên máy này.
+    • Chấm tròn trên vùng là điểm cong (bo theo vỉa hè).<br>
+    • Máy tính: phím mũi tên dịch từng chút, Delete xoá.<br>
+    • Mọi chỉnh sửa tự lưu trên máy này.
   </div>
 
   <h2>Khung chữ</h2>
@@ -79,18 +122,15 @@ svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 1px 3px
   <label>Chiều cao khối: <b id="fxHv"></b></label><input type="range" id="fxH" min="0" max="140" step="2" style="width:100%">
   <label>Độ đậm màu: <b id="fxOv"></b></label><input type="range" id="fxO" min="10" max="90" step="5" style="width:100%">
 
-  <h2>Ảnh nền</h2>
-  <button id="pickPhoto" style="width:100%">Đổi ảnh nền (siêu thị khác)…</button>
-  <input type="file" id="photoFile" accept="image/*" hidden>
-
-  <h2>Xuất ảnh</h2>
-  <button class="bx" id="png">⬇ Tải ảnh PNG</button>
+  <h2>Lưu / mở bố cục</h2>
   <div class="btns" style="margin-top:6px">
     <button id="saveJson">Lưu file cấu hình</button>
     <button id="loadJson">Mở file cấu hình</button>
   </div>
   <button id="reset" style="width:100%;margin-top:6px">Khôi phục mặc định</button>
   <input type="file" id="jsonFile" accept=".json" hidden>
+  </details>
+  <input type="file" id="photoFile" accept="image/*" hidden>
 </div>
 
 <div class="stage">
@@ -475,7 +515,8 @@ $('png').onclick = () => {
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     const url = c.toDataURL('image/jpeg', .92);
     $('outImg').src = url; $('out').style.display = 'flex';      // luôn hiện ảnh để nhấn giữ lưu
-    try { const a = document.createElement('a'); a.href = url; a.download = 'so-do-bai-xe-anh-thuc-te.jpg'; a.click(); } catch(e){}
+    try { const a = document.createElement('a'); a.href = url; const dt = new Date(), slug = String(S.header.sub || 'sieu-thi').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').slice(0,40).toLowerCase();
+      a.download = `bai-xe-${slug}-${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}.jpg`; a.click(); } catch(e){}
   };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 };
@@ -497,5 +538,10 @@ $('fx3d').onchange = e => { S.fx.on = e.target.checked; render(); save(); };
 $('fxH').oninput = e => { S.fx.h = +e.target.value; syncFx(); render(); save(); };
 $('fxO').oninput = e => { S.fx.op = +e.target.value; syncFx(); render(); save(); };
 S = load(); syncForms(); syncFx(); render();
+// Hướng dẫn: tự hiện lần đầu mở trên máy này
+const showHelp = v => $('help').style.display = v ? 'flex' : 'none';
+$('helpBtn').onclick = () => showHelp(true);
+$('helpClose').onclick = () => { showHelp(false); try { localStorage.setItem(KEY + '-help', '1'); } catch(e){} };
+try { if (!localStorage.getItem(KEY + '-help')) showHelp(true); } catch(e){ showHelp(true); }
 </script>
 </body></html>
